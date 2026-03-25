@@ -3,7 +3,8 @@
 import { useStore } from '@/store/useStore'
 import { ShiftCard } from '@/components/worker/ShiftCard'
 import { Separator } from '@/components/ui/separator'
-import { CalendarOff } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { EmptyCalendarIllustration } from '@/components/illustrations/EmptyCalendarIllustration'
 
 export default function ShiftsPage() {
   const currentUser = useStore((s) => s.currentUser)
@@ -34,12 +35,17 @@ export default function ShiftsPage() {
   const hasAny = upcoming.length > 0 || history.length > 0
 
   return (
-    <div className="p-4">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="p-4"
+    >
       <h1 className="text-xl font-bold text-lobby-text-primary mb-6">המשמרות שלי</h1>
 
       {!hasAny ? (
         <div className="flex flex-col items-center justify-center gap-3 mt-16 text-lobby-text-secondary">
-          <CalendarOff size={40} className="opacity-50" />
+          <EmptyCalendarIllustration className="w-32 h-32 mx-auto opacity-60" />
           <p className="text-sm">אין משמרות עדיין</p>
         </div>
       ) : (
@@ -79,6 +85,6 @@ export default function ShiftsPage() {
           )}
         </div>
       )}
-    </div>
+    </motion.div>
   )
 }

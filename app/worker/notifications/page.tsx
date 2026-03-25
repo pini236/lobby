@@ -1,7 +1,8 @@
 'use client'
 
 import { useStore } from '@/store/useStore'
-import { Bell, BellOff, Check, X } from 'lucide-react'
+import { Bell, Check, X } from 'lucide-react'
+import { EmptyNotificationsIllustration } from '@/components/illustrations/EmptyNotificationsIllustration'
 
 function getRelativeTime(dateStr: string): string {
   const now = Date.now()
@@ -37,7 +38,7 @@ export default function NotificationsPage() {
 
       {myNotifications.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-3 mt-16 text-lobby-text-secondary">
-          <BellOff size={40} className="opacity-50" />
+          <EmptyNotificationsIllustration className="w-32 h-32 mx-auto opacity-60" />
           <p className="text-sm">אין התראות</p>
         </div>
       ) : (

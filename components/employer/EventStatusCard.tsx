@@ -1,6 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { motion } from 'framer-motion'
 import { Badge } from '@/components/ui/badge'
 import { formatDate } from '@/lib/utils'
 import type { LobbyEvent, Application } from '@/lib/types'
@@ -36,9 +37,12 @@ export function EventStatusCard({ event, applications }: EventStatusCardProps) {
   }
 
   return (
-    <div
+    <motion.div
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ duration: 0.15 }}
       onClick={() => router.push(`/employer/event/${event.id}`)}
-      className="bg-lobby-surface border border-lobby-border rounded-xl p-4 cursor-pointer active:opacity-80 transition-opacity"
+      className="bg-lobby-surface border border-lobby-border rounded-xl p-4 cursor-pointer"
     >
       <div className="flex items-start justify-between gap-2 mb-2">
         <h3 className="text-sm font-semibold text-lobby-text-primary leading-snug flex-1">
@@ -73,6 +77,6 @@ export function EventStatusCard({ event, applications }: EventStatusCardProps) {
           {acceptedCount}/{event.workersNeeded} מלצרים אושרו
         </span>
       </div>
-    </div>
+    </motion.div>
   )
 }

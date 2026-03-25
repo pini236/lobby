@@ -2,6 +2,7 @@
 
 import { useStore } from '@/store/useStore'
 import { EventStatusCard } from '@/components/employer/EventStatusCard'
+import { motion } from 'framer-motion'
 
 export default function EmployerDashboard() {
   const currentUser = useStore((s) => s.currentUser)
@@ -27,7 +28,12 @@ export default function EmployerDashboard() {
   ).length
 
   return (
-    <div className="p-4">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="p-4"
+    >
       <h1 className="text-2xl font-bold text-lobby-text-primary mb-6">
         היי, {currentUser.name}!
       </h1>
@@ -58,6 +64,6 @@ export default function EmployerDashboard() {
           ))}
         </div>
       )}
-    </div>
+    </motion.div>
   )
 }
